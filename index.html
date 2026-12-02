@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Do You Like Me?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffe3ec;--bg2:#ffc7d9;--ink:#5a1030;--soft:#8a3a5c;
+  --red:#e8335f;--red2:#c21f4a;--card:#fff8fa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 30%,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
+  font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.wrap{text-align:center;padding:24px;width:min(460px,92vw);position:relative;z-index:2}
+.heartbox{width:clamp(150px,42vw,210px);margin:0 auto 8px}
+.heart{width:100%;height:auto;display:block;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(194,31,74,.3))}
+.heart.shake{animation:shake .45s ease}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-6deg)}40%{transform:translateX(8px) rotate(6deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.face{display:none}.face.on{display:inline}
+.tear{animation:drip 1.2s ease-in infinite}
+.tear.b{animation-delay:.6s}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+#body{transition:fill .5s}
+h1{font:700 clamp(32px,9vw,48px)/1.08 Fredoka,Nunito,sans-serif;margin:8px 0 6px;text-wrap:balance;min-height:2.2em;display:flex;align-items:center;justify-content:center}
+h1.swap{animation:swap .4s ease}
+@keyframes swap{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.react{color:var(--soft);font-weight:700;font-size:18px;min-height:1.6em;margin:4px 0 0;opacity:0;transition:opacity .25s}
+.react.on{opacity:1}
+.btns.wait button{pointer-events:none;opacity:.6}
+.btns{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:70px;margin-top:22px}
+button{font:600 20px/1 Fredoka,Nunito,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:48px;padding:14px 32px}
+#yes{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red2),0 10px 22px rgba(194,31,74,.35);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);position:relative;z-index:5}
+#yes:active{translate:0 3px}
+#no{background:var(--card);color:var(--ink);box-shadow:0 4px 0 #f0b8ca;z-index:6;transition:left .25s ease,top .25s ease}
+#no.run{position:fixed;margin:0}
+/* celebration */
+#yay{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;z-index:10;
+  background:radial-gradient(circle at 50% 40%,#ff7a9c 0%,var(--red) 55%,var(--red2) 100%);color:#fff}
+#yay.show{display:grid;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#yay h2{font:700 clamp(38px,11vw,68px)/1.05 Fredoka,sans-serif;margin:12px 0 8px;text-wrap:balance}
+#yay p{font-size:19px;margin:0 auto 24px;font-weight:700;max-width:28ch}
+#yay .big{width:clamp(150px,44vw,230px);animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+#again{background:#fff;color:var(--red2);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.fly{position:fixed;bottom:-60px;pointer-events:none;z-index:11;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(var(--r));opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="h" d="M50 88 C20 66 4 50 4 30 C4 15 16 4 30 4 C39 4 46 9 50 16 C54 9 61 4 70 4 C84 4 96 15 96 30 C96 50 80 66 50 88Z"/>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f92"/><stop offset="1" stop-color="#d7264f"/></linearGradient>
+    <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98aa0"/><stop offset="1" stop-color="#9c4a63"/></linearGradient>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <div class="heartbox">
+  <svg class="heart" id="heart" viewBox="0 0 100 92" aria-hidden="true">
+    <use id="body" href="#h" fill="url(#g)"/>
+    <ellipse cx="30" cy="24" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 30 24)"/>
+    <g stroke="#4a0a20" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+      <!-- 0: happy -->
+      <g class="face on" data-f="0">
+        <circle cx="36" cy="44" r="4.2" fill="#4a0a20" stroke="none"/><circle cx="64" cy="44" r="4.2" fill="#4a0a20" stroke="none"/>
+        <circle cx="37.5" cy="42.5" r="1.4" fill="#fff" stroke="none"/><circle cx="65.5" cy="42.5" r="1.4" fill="#fff" stroke="none"/>
+        <path d="M42 55 Q50 63 58 55"/>
+        <ellipse cx="27" cy="54" rx="6" ry="3.5" fill="#ffb3c6" stroke="none" opacity=".85"/><ellipse cx="73" cy="54" rx="6" ry="3.5" fill="#ffb3c6" stroke="none" opacity=".85"/>
+      </g>
+
+      <!-- 1: unsure ("are you sure?") -->
+      <g class="face" data-f="1">
+        <path d="M30 35 L41 33 M59 33 L70 36"/>
+        <circle cx="36" cy="44" r="4" fill="#4a0a20" stroke="none"/><circle cx="64" cy="44" r="4" fill="#4a0a20" stroke="none"/>
+        <circle cx="37.3" cy="42.6" r="1.3" fill="#fff" stroke="none"/><circle cx="65.3" cy="42.6" r="1.3" fill="#fff" stroke="none"/>
+        <path d="M43 58 Q47 55 50 58 Q53 61 57 57"/>
+      </g>
+
+      <!-- 2: pleading puppy eyes ("please?") -->
+      <g class="face" data-f="2">
+        <path d="M29 35 Q35 31 41 36 M59 36 Q65 31 71 35"/>
+        <circle cx="36" cy="45" r="6.5" fill="#4a0a20" stroke="none"/><circle cx="64" cy="45" r="6.5" fill="#4a0a20" stroke="none"/>
+        <circle cx="38.5" cy="42.5" r="2.5" fill="#fff" stroke="none"/><circle cx="66.5" cy="42.5" r="2.5" fill="#fff" stroke="none"/>
+        <circle cx="34" cy="47.5" r="1.2" fill="#fff" stroke="none"/><circle cx="62" cy="47.5" r="1.2" fill="#fff" stroke="none"/>
+        <path d="M45 59 Q50 56 55 59"/>
+        <ellipse cx="25" cy="55" rx="5" ry="3" fill="#ffb3c6" stroke="none" opacity=".85"/><ellipse cx="75" cy="55" rx="5" ry="3" fill="#ffb3c6" stroke="none" opacity=".85"/>
+      </g>
+
+      <!-- 3: sad, crying ("you're breaking my heart") -->
+      <g class="face" data-f="3">
+        <path d="M29 37 L40 33 M60 33 L71 37"/>
+        <path d="M31 45 Q36 41 41 45 M59 45 Q64 41 69 45"/>
+        <path d="M42 62 Q50 54 58 62"/>
+        <path class="tear" d="M34 49 q-2.5 4 0 6 q2.5-2 0-6z" fill="#7ecbff" stroke="none"/>
+        <path class="tear b" d="M66 49 q-2.5 4 0 6 q2.5-2 0-6z" fill="#7ecbff" stroke="none"/>
+      </g>
+
+      <!-- 4: sobbing / cracked ("last chance!") -->
+      <g class="face" data-f="4">
+        <path d="M49 6 L44 22 L54 32 L46 46 L52 58" stroke="#5a0a22" stroke-width="2.2"/>
+        <path d="M30 44 L40 42 M60 42 L70 44"/>
+        <path d="M41 63 Q50 52 59 63 Z" fill="#4a0a20"/>
+        <path class="tear" d="M33 47 q-3 5 0 7.5 q3-2.5 0-7.5z" fill="#7ecbff" stroke="none"/>
+        <path class="tear b" d="M67 47 q-3 5 0 7.5 q3-2.5 0-7.5z" fill="#7ecbff" stroke="none"/>
+        <path class="tear" d="M28 50 q-2 3.5 0 5 q2-1.5 0-5z" fill="#7ecbff" stroke="none"/>
+        <path class="tear b" d="M72 50 q-2 3.5 0 5 q2-1.5 0-5z" fill="#7ecbff" stroke="none"/>
+      </g>
+
+      <!-- 5: broken, staring ("just say yes") -->
+      <g class="face" data-f="5">
+        <path d="M49 6 L44 22 L54 32 L46 46 L52 58 L49 86" stroke="#5a0a22" stroke-width="2.4"/>
+        <path d="M31 41 L41 47 M31 47 L41 41 M59 41 L69 47 M59 47 L69 41"/>
+        <path d="M40 62 L44 59 L48 62 L52 59 L56 62 L60 59"/>
+        <path class="tear" d="M36 50 q-3 5 0 7.5 q3-2.5 0-7.5z" fill="#7ecbff" stroke="none"/>
+        <path class="tear b" d="M64 50 q-3 5 0 7.5 q3-2.5 0-7.5z" fill="#7ecbff" stroke="none"/>
+      </g>
+    </g>
+  </svg>
+  </div>
+  <h1 id="q">Hey, can I ask you something?</h1>
+  <p class="react" id="react"></p>
+  <div class="btns" id="btns">
+    <button id="yes" type="button">Yes</button>
+    <button id="no" type="button">No</button>
+  </div>
+</main>
+
+<section id="yay">
+  <div>
+    <svg class="big" viewBox="0 0 100 92" aria-hidden="true">
+      <use href="#h" fill="#fff"/>
+      <path d="M34 44 q4-6 8 0 M58 44 q4-6 8 0" stroke="#c21f4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M38 54 Q50 68 62 54" stroke="#c21f4a" stroke-width="3" fill="#ff8fab" stroke-linecap="round"/>
+    </svg>
+    <h2>Yay! I knew it!</h2>
+    <p>I like you too, so so much. See you soon, sayang.</p>
+    <button id="again" type="button">Play again</button>
+  </div>
+</section>
+
+<script>
+{
+// ====== EDIT THE TEXT HERE ======
+// Warm-up questions: both buttons work, each answer gets a little reaction
+const INTRO = [
+  { q: 'Hey, can I ask you something?',   yes: 'Okay, here goes…',            no: 'Too bad, I\'m asking anyway 😝' },
+  { q: 'Are you single?',                 yes: 'Hmm, interesting… 👀',          no: 'Oh? Who\'s the lucky guy? 😏' },
+  { q: 'Do you think about me sometimes?', yes: 'Aww, me too 🥺',              no: 'Liar 😤' },
+  { q: 'Do you smile when I text you?',    yes: 'I knew it 😊',                no: 'Then why are you smiling now? 😏' }
+];
+// Final question: changes each time she taps No (the last one stays)
+const QUESTIONS = [
+  'Do you like me?',
+  'Are you sure?',
+  'Please?',
+  'You\'re breaking my heart!',
+  'Last chance!',
+  'Just say yes.'
+];
+// ================================
+
+const $ = id => document.getElementById(id);
+const yes = $('yes'), no = $('no'), qEl = $('q'), heart = $('heart'), body = $('body'), yay = $('yay');
+const faces = [...document.querySelectorAll('.face')];
+const react = $('react'), btns = $('btns');
+let tries = 0, stage = 0, lastDodge = 0; // stage < INTRO.length = warm-up, otherwise final question
+const isFinal = () => stage >= INTRO.length;
+
+function answerIntro(isYes){
+  const item = INTRO[stage];
+  react.textContent = isYes ? item.yes : item.no;
+  react.classList.add('on');
+  setFace(isYes ? 0 : 1);
+  btns.classList.add('wait');
+  setTimeout(() => {
+    react.classList.remove('on');
+    btns.classList.remove('wait');
+    stage++;
+    setFace(0);
+    setQuestion(isFinal() ? QUESTIONS[0] : INTRO[stage].q);
+  }, 1500);
+}
+
+function setFace(n){
+  faces.forEach(f => f.classList.toggle('on', +f.dataset.f === n));
+  // heart loses its colour once it starts breaking
+  body.setAttribute('fill', n >= 4 ? 'url(#gs)' : 'url(#g)');
+}
+
+function setQuestion(text){
+  qEl.textContent = text;
+  qEl.classList.remove('swap'); void qEl.offsetWidth; qEl.classList.add('swap');
+}
+
+function dodge(e){
+  if (!isFinal()) {
+    // warm-up: No works normally
+    if (e && e.type === 'click') answerIntro(false);
+    return;
+  }
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  // one tap fires several events (touch + pointer + click): count it once
+  const now = Date.now();
+  if (e && now - lastDodge < 350) return;
+  lastDodge = now;
+  tries++;
+  const step = Math.min(tries, QUESTIONS.length - 1);
+
+  // move the No button somewhere random
+  const r = no.getBoundingClientRect(), pad = 12;
+  const maxX = window.innerWidth - r.width - pad;
+  const maxY = window.innerHeight - r.height - pad;
+  let x, y, n = 0;
+  do {
+    x = pad + Math.random() * Math.max(0, maxX - pad);
+    y = pad + Math.random() * Math.max(0, maxY - pad);
+    n++;
+  } while (n < 20 && Math.hypot(x - r.left, y - r.top) < 140);
+  if (!no.classList.contains('run')) {
+    no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
+    no.classList.add('run'); void no.offsetWidth;
+  }
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+
+  // question + heart face change, Yes grows
+  if (qEl.textContent !== QUESTIONS[step]) setQuestion(QUESTIONS[step]);
+  setFace(step);
+  heart.classList.remove('shake'); void heart.offsetWidth; heart.classList.add('shake');
+  yes.style.transform = 'scale(' + Math.min(1 + tries * 0.35, 6) + ')';
+  if (navigator.vibrate) { try { navigator.vibrate(30); } catch (_) {} }
+}
+heart.addEventListener('animationend', () => heart.classList.remove('shake'));
+
+no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e); });
+no.addEventListener('pointerdown', dodge);
+no.addEventListener('touchstart', dodge, {passive:false});
+no.addEventListener('click', dodge);
+no.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') dodge(e); });
+
+function hearts(count){
+  const colors = ['#fff','#ffd1dc','#ff8fab','#ffe066'];
+  for (let i = 0; i < count; i++) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 100 92');
+    s.classList.add('fly');
+    s.style.width = (18 + Math.random() * 34) + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (3 + Math.random() * 3) + 's';
+    s.style.animationDelay = (Math.random() * 1.5) + 's';
+    s.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
+    s.innerHTML = '<use href="#h" fill="' + colors[i % colors.length] + '"/>';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 8000);
+  }
+}
+
+yes.addEventListener('click', () => {
+  if (!isFinal()) { answerIntro(true); return; }
+  // save to your Google Sheet (only when running as the Apps Script web app)
+  try {
+    if (window.google && google.script && google.script.run) {
+      google.script.run.logAnswer(1, 'Do you like me?', tries);
+    }
+  } catch (_) {}
+  yay.classList.add('show');
+  hearts(45);
+});
+
+$('again').addEventListener('click', () => {
+  yay.classList.remove('show');
+  tries = 0; stage = 0;
+  setQuestion(INTRO[0].q);
+  setFace(0);
+  yes.style.transform = '';
+  no.classList.remove('run');
+  no.style.left = no.style.top = '';
+});
+
+window.addEventListener('resize', () => {
+  if (no.classList.contains('run')) {
+    no.style.left = Math.min(parseFloat(no.style.left), window.innerWidth - no.offsetWidth - 12) + 'px';
+    no.style.top = Math.min(parseFloat(no.style.top), window.innerHeight - no.offsetHeight - 12) + 'px';
+  }
+});
+}
+</script>
+</body>
+</html>
